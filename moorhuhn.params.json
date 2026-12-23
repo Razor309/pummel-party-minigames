@@ -1,0 +1,24 @@
+{
+  "variants": {
+    "A": { "modName": "MCP_Moorhuhn_A", "laneWalls": true },
+    "B": { "modName": "MCP_Moorhuhn_B", "laneWalls": false }
+  },
+  "round": { "rounds": 1, "durationSeconds": 90, "lanes": 8 },
+  "weapon": {
+    "cooldownSeconds": 1.0,
+    "shotsPerMagazine": 3,
+    "reloadSeconds": 2.0
+  },
+  "spawning": {
+    "targetsPerLane": 6,
+    "intervalSeconds": { "min": 1.0, "max": 3.0 },
+    "riseSeconds": 0.2,
+    "sinkSeconds": 0.2
+  },
+  "targets": [
+    { "id": "large", "points": 10, "scale": 1.4, "weight": 48, "upSeconds": 3.0 },
+    { "id": "medium", "points": 20, "scale": 0.9, "weight": 27, "upSeconds": 2.2 },
+    { "id": "small", "points": 50, "scale": 0.5, "weight": 9, "upSeconds": 1.4 },
+    { "id": "friendly", "points": -20, "scale": 1.0, "weight": 16, "upSeconds": 2.5 }
+  ]
+}

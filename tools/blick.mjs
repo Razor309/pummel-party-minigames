@@ -1,0 +1,4 @@
+// Editor-Kamera: node tools/blick.mjs bild.png x,y,z zielx,ziely,zielz   (schneidet auf die Szenenansicht zu)
+import { connect } from '../lib/pmcp.mjs'; import fs from 'node:fs'; import { spawnSync } from 'node:child_process';
+const [, , ...a] = process.argv; const m = await connect(); const P = s => { const [x, y, z] = s.split(',').map(Number); return { x, y, z }; };
+try { for (let i = 0; i + 2 < a.length; i += 3) { const r = await m.call('screenshot', { maxWidth: 2560, camera: { position: P(a[i + 1]), lookAt: P(a[i + 2]) } }); fs.writeFileSync(a[i], r.image); spawnSync('python', ['-c', "import sys;from PIL import Image;im=Image.open(sys.argv[1]).convert('RGB');w,h=im.size;im=im.crop((int(w*.2163),int(h*.092),int(w*.807),int(h*.603)));im.thumbnail((1100,900));im.save(sys.argv[1])", a[i]]); } } catch (e) { console.error(e.message); } finally { m.close(); }

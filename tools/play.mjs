@@ -18,6 +18,10 @@ try {
     if (k === 'wait') await sleep(v);
     else if (k === 'input') { const r = spawnSync(exe, ['focus', v], { encoding: 'utf8' }); if (r.stdout.trim() !== 'ok') console.log('input:', r.stdout.trim(), r.status); }
     else if (k === 'bg') pending.push(new Promise(res => { const c = spawn(exe, ['focus', v]); c.stdout.on('data', d => { if (!/^ok/.test(d)) console.log('bg:', String(d).trim()); }); c.on('exit', res); }));
+    else if (k === 'hunt') { // läuft auf den nächsten Gegner zu und schlägt, wenn er vor der Nase steht
+      const end = Date.now() + v * 1000; while (Date.now() < end) { const s = await st(); const me = s?.players.find(p => p.name === 'Player'); if (!me?.alive || s.minigame?.state !== 'Playing') { await sleep(0.3); continue; }
+        const f = s.players.filter(p => p !== me && p.alive).map(p => [p.position.x - me.position.x, p.position.y - me.position.y]).sort((a, b) => Math.hypot(...a) - Math.hypot(...b))[0]; if (!f) continue; const dir = f[0] > 0 ? 'd' : 'a', d = Math.abs(f[0]);
+        const seq = d < 2.3 && Math.abs(f[1]) < 1.3 ? `down:${dir} wait:0.03 up:${dir} click:l wait:0.15` : Math.abs(me.position.x + f[0]) < 7.5 ? `down:${dir} wait:0.1 up:${dir}` + (f[1] > 2 ? ' tap:space' : '') : 'wait:0.1'; spawnSync(exe, ['focus', seq]); } }
     else if (k === 'shot') { const r = await m.call('screenshot', { maxWidth: o.width || 1400 }); fs.writeFileSync(path.join(out, v + '.png'), r.image); }
     else if (k === 'state') console.log(JSON.stringify(brief(await st())));
     else if (k === 'events') { await busy; await poll(); const re = new RegExp(v || '.'); for (const x of all.splice(0)) { const l = `${x.playSeconds} ${x.type} ${x.name || ''} ${x.object || ''} ${x.trigger || ''}${x.action || ''} ${x.delta ?? ''} ${x.cause || ''} ${x.receiver || ''}`.replace(/\s+/g, ' '); if (re.test(l)) console.log('  ', l); } }

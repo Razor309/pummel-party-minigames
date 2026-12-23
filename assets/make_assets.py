@@ -125,6 +125,37 @@ def discs():
     m.save('zielscheibe')
 def glove():
     m=M(); m.ell((.42,.48,.4),'red',(0,.5,.1)); m.ell((.17,.26,.18),'red',(.38,.45,.12),(0,0,-20)); m.cone(.3,.33,.28,'white',(0,-.1,0)); m.save('handschuh')
+def city():
+    r=np.random.default_rng(11)
+    for n,(w,h,wall,rows) in enumerate(((7,26,'navy',11),(9,18,'purple',7),(6,34,'dgrey',14),(11,14,'teal',5))):
+        m=M(); m.box((w,h,6),wall,(0,h/2,0)); m.box((w+.5,.5,6.5),'black',(0,h+.1,0)); c=int(w//1.7)
+        for i in range(rows):
+            for j in range(c): m.box((.8,1.1,.12),('yellow','yellow','orange','black','navy')[int(r.integers(0,5))],((j-(c-1)/2)*1.6,1.6+i*(h-2)/rows,-3.02))
+        if n%2==0: m.cone(.12,.05,4,'dgrey',(w*.2,h,0),seg=6); m.ell((.25,.25,.25),'red',(w*.2,h+4,0))
+        m.save(f'hochhaus_{n+1}')
+def roof():
+    m=M(); m.box((16,.35,1.9),'dgrey',(0,-.175,0)); m.box((16.3,.3,.25),'silver',(0,-.12,-.98)); m.box((15.6,6,1.7),'red',(0,-3.3,0))
+    r=np.random.default_rng(2)
+    for y in range(11):
+        for x in range(13): 
+            if r.random()<.5: m.box((1.0,.36,.06),('brown','dpink','orange')[int(r.integers(0,3))],(-7.2+x*1.2+(y%2)*.6-.3,-.8-y*.5,-.86))
+    for x in (-5,0,5): m.box((1.5,1.9,.1),'silver',(x,-3.4,-.88)); m.box((1.25,1.65,.12),'yellow',(x,-3.4,-.9)); m.box((.08,1.65,.14),'silver',(x,-3.4,-.91))
+    m.save('dach')
+    for n,(w,a,b) in enumerate(((3.6,'red','white'),(4.2,'blue','white'))):
+        m=M(); m.box((w,.2,1.7),'wood',(0,-.1,0)); k=int(w/.3)
+        for i in range(k): m.box((w/k,.36,.1),(a,b)[i%2],(-w/2+(i+.5)*w/k,-.3,-.86))
+        m.box((w,.12,.12),'silver',(0,-.52,-.86)); m.save(f'markise_{n+1}')
+def hats():
+    for i,(c,d) in enumerate((('teal','white'),('gold','red'),('red','black'))):
+        m=M(); m.cone(.24,.0,.55,c,(0,0,0),seg=12); m.ell((.08,.08,.08),d,(0,.56,0)); 
+        for k in range(3): m.cone(.235-.075*k,.215-.075*k,.05,d,(0,.05+.16*k,0),seg=12)
+        if i==2:
+            for k in range(6): a=k*math.pi/3; m.cone(.04,0,.16,'gold',(math.cos(a)*.22,.03,math.sin(a)*.22),(60,90-math.degrees(a),0),5)
+        m.save(f'huetchen_{i+1}')
+def pack():
+    m=M()
+    for sx in (-1,1): m.cone(.1,.1,.42,'red',(sx*.12,-.2,0)); m.cone(.1,0,.16,'white',(sx*.12,.22,0)); m.cone(.05,.1,.1,'dgrey',(sx*.12,-.3,0))
+    m.box((.3,.12,.08),'dgrey'); m.save('rucksack')
 def planks():
     # Bretterwand 24 lang (Z), 4,5 hoch, Mitte unten
     m=M(); r=np.random.default_rng(3)
@@ -164,4 +195,4 @@ def sounds():
     t=T(.16); wav('plopp', sweep(300+1500*(t/.16)**2)*np.exp(-t*12))
     t=T(.9); n=rng.normal(size=len(t)); wav('schlag_keule', 1.6*lp(n,.3)*np.exp(-t*24)+1.3*np.sin(2*np.pi*(130*t-50*t*t))*np.exp(-t*11)+.3*sweep(900*np.exp(-t*2)+200)*np.exp(-t*6)*(t>.05))
     t=T(1.2); wav('fanfare', sum(((t>=s)&(t<e))*(np.sign(np.sin(2*np.pi*f*t))*.4+np.sin(2*np.pi*f*t))*np.exp(-(t-s)*3) for s,e,f in ((0,.15,523),(.15,.3,659),(.3,.45,784),(.45,1.2,1046))))
-palette(); hen('huhn_braun','brown','dbrown','dbrown'); hen('huhn_weiss','white','silver','grey'); chick(); pig(); penguin(); penguin_fly(); yeti(); club(); orca(); discs(); glove(); planks(); counter(); terrace(); sounds()
+palette(); hen('huhn_braun','brown','dbrown','dbrown'); hen('huhn_weiss','white','silver','grey'); chick(); pig(); penguin(); penguin_fly(); yeti(); club(); orca(); discs(); glove(); planks(); counter(); terrace(); hats(); pack(); city(); roof(); sounds()

@@ -26,6 +26,7 @@ try {
         const seq = d < 2.3 && Math.abs(f[1]) < 1.3 ? `down:${dir} wait:0.03 up:${dir} click:l wait:0.15` : Math.abs(me.position.x + f[0]) < 7.5 ? `down:${dir} wait:0.1 up:${dir}` + (f[1] > 2 ? ' tap:space' : '') : 'wait:0.1'; await live(seq); } }
     else if (k === 'fall') { // wartet, bis der Spieler unter Höhe v fällt, und drückt dann einmal
       await live('wait:0'); let y, t1 = Date.now(); do { y = (await st())?.players.find(p => p.name === 'Player')?.position.y; } while (y > v && Date.now() - t1 < 25000); live('click:l'); console.log('Druck bei Höhe', y?.toFixed(1)); }
+    else if (k === 'live') await live(v); // Eingabe ohne Startverzögerung, Taste darf über mehrere Schritte gehalten bleiben
     else if (k === 'next') { const r0 = (await st())?.minigame?.round; const t1 = Date.now(); let s; do { await sleep(0.3); s = await st(); } while (!(s?.minigame?.round > r0 && s.minigame.state === 'Playing') && Date.now() - t1 < 40000); }
     else if (k === 'shot') { const r = await m.call('screenshot', { maxWidth: o.width || 1400 }); fs.writeFileSync(path.join(out, v + '.png'), r.image); }
     else if (k === 'state') console.log(JSON.stringify(brief(await st())));

@@ -53,7 +53,7 @@ try {
     b.logic(r, 'Timer', [['ShowMessage', { m_messageTarget: 'Everyone', m_message: 'SUDDEN DEATH!', m_duration: 2 }], ...mv.map(([w, s]) => ['PlayTweenAnimation', { m_tweenType: 'LocalPosition', m_easeType: 'linear', m_time: P.suddenDeath.seconds, m_startValueType: 'Specific', m_startValue: { x: s * 19, y: 6, z: 0 }, m_endValueType: 'Specific', m_endValue: { x: s * P.suddenDeath.wallsTo, y: 6, z: 0 } }, 'Advanced', [w]])], { m_interval: P.round.suddenDeathSeconds });
     b.logic(r, 'RoundEnd', [['Kill', null, 'Receiver']], null, 1);
   });
-  const ctl = b.obj('Rundenlogik', {}); b.logic(ctl, 'RoundStart', [['SpawnPrefab', { m_prefabs: [doom], m_spawnAtPosition: true }]]);
+  const ctl = b.obj('Rundenlogik', {}); b.logic(ctl, 'RoundStart', [['SpawnPrefab', { m_prefabs: [doom] }, 'Receiver']]);
   // Stadtkulisse
   for (let i = 0; i < 15; i++) b.obj('Haus', { prop: b.assets['hochhaus_' + (i * 7 % 4 + 1)], pos: [-49 + i * 7, -17 + (i * 5 % 4) * 2, 18 + (i % 3) * 7], rot: [0, (i % 5 - 2) * 5, 0], mat, col: 'None' });
   for (let i = 0; i < 11; i++) b.obj('Haus fern', { prop: b.assets['hochhaus_' + (i * 3 % 4 + 1)], pos: [-70 + i * 14, -14, 48 + (i % 2) * 8], scale: 1.3, mat, col: 'None' });

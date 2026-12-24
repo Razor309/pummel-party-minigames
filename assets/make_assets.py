@@ -125,6 +125,23 @@ def discs():
     m.save('zielscheibe')
 def glove():
     m=M(); m.ell((.42,.48,.4),'red',(0,.5,.1)); m.ell((.17,.26,.18),'red',(.38,.45,.12),(0,0,-20)); m.cone(.3,.33,.28,'white',(0,-.1,0)); m.save('handschuh')
+def winter():
+    m=M(); r=np.random.default_rng(5)
+    for x,y,z,s in ((0,0,0,1.5),(-1.6,-.2,.1,1.1),(1.7,-.15,-.1,1.2),(.6,.5,.2,1.0),(-3,-.4,0,.7),(3.1,-.4,0,.75)): m.ell((s*1.2,s*.75,s),'white',(x,y,z),seg=12,ring=8)
+    m.save('wolke')
+    m=M(); m.box((14,14,30),'lblue',(8.2,-7,0)); m.box((14.4,.7,30.6),'white',(8.2,.0,0))   # Klippe: Oberkante y=0, Kante bei x=-1.2
+    for i in range(16):
+        z=-14+i*1.87; h=float(r.uniform(1.2,4)); m.cone(.35,0,h,'white',(1.05,-.35,z),(180,0,0),6)
+    for i in range(26): m.box((.25,float(r.uniform(.8,3)),float(r.uniform(.6,2.4))),('white','cyan' if 'cyan' in PAL else 'silver')[int(r.integers(0,2))],(1.15,float(r.uniform(-13,-3)),float(r.uniform(-14,14))))
+    m.save('klippe')
+    m=M(); m.box((2.3,.22,2.6),'wood',(0,-.11,0))
+    for x in (-.9,0,.9): m.box((.14,.06,2.6),'dbrown',(x,.02,0))
+    m.box((2.3,.12,.18),'red',(0,.02,-1.25)); m.save('falltuer')
+    m=M()
+    for h,c,d in ((4,'white',.5),(2.4,'blue',.62),(1.0,'red',.74)): m.box((d,h*2,25),c,(0,0,0))
+    for y in (-4.1,4.1): m.box((.9,.3,25.4),'wood',(0,y,0))
+    for z in (-12.6,12.6): m.box((.9,8.5,.3),'wood',(0,0,z))
+    m.save('zielwand')
 def city():
     r=np.random.default_rng(11)
     for n,(w,h,wall,rows) in enumerate(((7,26,'navy',11),(9,18,'purple',7),(6,34,'dgrey',14),(11,14,'teal',5))):
@@ -195,4 +212,4 @@ def sounds():
     t=T(.16); wav('plopp', sweep(300+1500*(t/.16)**2)*np.exp(-t*12))
     t=T(.9); n=rng.normal(size=len(t)); wav('schlag_keule', 1.6*lp(n,.3)*np.exp(-t*24)+1.3*np.sin(2*np.pi*(130*t-50*t*t))*np.exp(-t*11)+.3*sweep(900*np.exp(-t*2)+200)*np.exp(-t*6)*(t>.05))
     t=T(1.2); wav('fanfare', sum(((t>=s)&(t<e))*(np.sign(np.sin(2*np.pi*f*t))*.4+np.sin(2*np.pi*f*t))*np.exp(-(t-s)*3) for s,e,f in ((0,.15,523),(.15,.3,659),(.3,.45,784),(.45,1.2,1046))))
-palette(); hen('huhn_braun','brown','dbrown','dbrown'); hen('huhn_weiss','white','silver','grey'); chick(); pig(); penguin(); penguin_fly(); yeti(); club(); orca(); discs(); glove(); planks(); counter(); terrace(); hats(); pack(); city(); roof(); sounds()
+palette(); hen('huhn_braun','brown','dbrown','dbrown'); hen('huhn_weiss','white','silver','grey'); chick(); pig(); penguin(); penguin_fly(); yeti(); club(); orca(); discs(); glove(); planks(); counter(); terrace(); hats(); pack(); city(); roof(); winter(); sounds()

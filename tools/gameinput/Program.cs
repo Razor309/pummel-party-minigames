@@ -22,8 +22,12 @@ static class P {
     CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
     if (a[0] == "focus") { var p = Process.GetProcessesByName("PummelParty").FirstOrDefault(); if (p == null) return 3; SetForegroundWindow(p.MainWindowHandle); Thread.Sleep(150); a = a[1..]; }
     if (!Front()) { Console.WriteLine("ABBRUCH: Pummel Party ist nicht im Vordergrund"); return 2; }
-    try {
-      foreach (var t in string.Join(' ', a).Split(' ', StringSplitOptions.RemoveEmptyEntries)) {
+    // Dauerbetrieb: jede Eingabezeile ist eine Folge, Antwort je Zeile. Spart den Prozessstart (rund 0,5 s)
+    if (a.Length > 0 && a[0] == "stdin") { Console.WriteLine("ok"); try { for (string? l; (l = Console.ReadLine()) != null;) Run(l); } finally { ReleaseAll(); } return 0; }
+    try { return Run(string.Join(' ', a)); } finally { ReleaseAll(); }
+  }
+  static int Run(string line) {
+      foreach (var t in line.Split(' ', StringSplitOptions.RemoveEmptyEntries)) {
         if (!Front()) { Console.WriteLine("ABBRUCH: Fokus verloren bei " + t); return 2; }
         var p = t.Split(':', 2); var v = p.Length > 1 ? p[1] : "";
         switch (p[0]) {
@@ -36,7 +40,6 @@ static class P {
           default: Console.WriteLine("unbekannt: " + t); return 1;
         }
       }
-    } finally { ReleaseAll(); }
     Console.WriteLine("ok"); return 0;
   }
 }

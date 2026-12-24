@@ -34,8 +34,8 @@ async function build(id) {
   // Eis und Abprallzone
   const len = T ? 90 : C.lengthMeters + 30; const g = b.obj('Eis', { prop: PROPS.cube, pos: [len / 2 - 15, -.5, 0], scale: [len + 30, 1, 60], mat: ice, col: 'None' }); const gb = b.obj('Eis Boden', { pos: [len / 2 - 15, -1, 0] }); b.comp(gb, 'ModBoxCollider', { size: { x: len + 30, y: 2, z: 60 } });
   // Abprallen in zwei Stufen: Bei 45 m/s fällt der Pinguin fast 1 m je Physikschritt. Die hohe Zone bremst, die flache kehrt um; zusammen ergibt das den Abprallfaktor
-  const half = Math.sqrt(C.bounce), iceZone = (n, h, f, fx) => b.zone(n, { pos: [C.noBounceUntil + len / 2, h / 2, 0], size: [len, h, 60] }, { Enter: [['ChangeVelocity', vel('Multiply', 'Custom', 1, [1, f, 1]), 'Source'], ...fx] });
-  iceZone('Abprall bremsen', 5, Math.sqrt(half), []) /* löst doppelt aus */; iceZone('Abprall', 1.3, -half, [['PlaySound', { m_clip: b.assets.boing, m_volume: .5 }, 'Source'], ['SpawnEffect', { m_effectType: 'Sparkles' }, 'Source']]);
+  const flip = .8, brake = C.bounce / flip, iceZone = (n, h, f, fx) => b.zone(n, { pos: [C.noBounceUntil + len / 2, h / 2, 0], size: [len, h, 60] }, { Enter: [['ChangeVelocity', vel('Multiply', 'Custom', 1, [1, f, 1]), 'Source'], ...fx] });
+  iceZone('Abprall bremsen', 5, Math.sqrt(brake), []) /* löst doppelt aus */; iceZone('Abprall', 1.3, -flip, [['PlaySound', { m_clip: b.assets.boing, m_volume: .5 }, 'Source'], ['SpawnEffect', { m_effectType: 'Sparkles' }, 'Source']]);
   for (const z of [16]) for (let x = 6; x < len - 10; x += 12) b.obj('Schneewehe', { prop: b.assets.wolke, pos: [x + (z > 0 ? 5 : 0), -.1, z * 1.15], scale: [1.6, .8, 1.2], mat, col: 'None' });
   if (!T) {
     for (let k = 1; k * C.measureEvery <= C.lengthMeters; k++) { const x = k * C.measureEvery; b.zone(x + ' m', { pos: [x + 2.4, 50, 0], size: [4.8, 104, 40] }, { Enter: [['ChangeScore', { m_operation: 'Add', m_value: C.measureEvery }, 'Source']] }, { OneUsePerPlayer: true });

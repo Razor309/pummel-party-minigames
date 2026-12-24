@@ -21,7 +21,7 @@
         "factor": 2,
         "push": 25
       },
-      "bounce": 0.4,
+      "bounce": 0.28,
       "lengthMeters": 300,
       "measureEvery": 5,
       "noBounceUntil": 4,

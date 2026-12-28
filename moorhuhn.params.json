@@ -1,7 +1,9 @@
 {
   "variants": {
     "A": { "modName": "MCP_Moorhuhn_A", "laneWalls": true },
-    "B": { "modName": "MCP_Moorhuhn_B", "laneWalls": false }
+    "B": { "modName": "MCP_Moorhuhn_B", "laneWalls": false,
+      "weapon": { "cooldownSeconds": 0.8 },
+      "spawning": { "supplyFactor": 1.5, "targetsPerLane": 1, "refillOnHit": false, "intervalSeconds": { "min": 0.8 } } }
   },
   "round": { "rounds": 1, "durationSeconds": 90, "lanes": 8 },
   "weapon": {
@@ -11,6 +13,7 @@
   },
   "spawning": {
     "targetsPerLane": 6,
+    "refillOnHit": true,
     "intervalSeconds": { "min": 1.0, "max": 3.0 },
     "riseSeconds": 0.2,
     "sinkSeconds": 0.2

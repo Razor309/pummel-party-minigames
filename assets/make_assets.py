@@ -118,6 +118,7 @@ def ring(name, r0, r1, c, th=.2, seg=40):
         f+= [(a+j,b+j,b+k,a+k),(cc+j,cc+k,d+k,d+j),(b+j,d+j,d+k,b+k)]
         if r0>0: f.append((a+j,a+k,cc+k,cc+j))
     m=M(); m.add(v,f,c); return m
+def aim(): m=ring('',1.15,1.34,'orange',.1,48); m.save('zielkreis')  # Yeti-Weitschlag: hier muss der Pinguin beim Schlag sein
 def discs():
     m=M()
     for r0,r1,c,z in ((2.0,4.0,'white',0),(1.6,2.0,'red',.02),(.5,1.6,'white',.04),(0,.5,'red',.06),(3.6,4.05,'red',.03)):
@@ -212,4 +213,4 @@ def sounds():
     t=T(.16); wav('plopp', sweep(300+1500*(t/.16)**2)*np.exp(-t*12))
     t=T(.9); n=rng.normal(size=len(t)); wav('schlag_keule', 1.6*lp(n,.3)*np.exp(-t*24)+1.3*np.sin(2*np.pi*(130*t-50*t*t))*np.exp(-t*11)+.3*sweep(900*np.exp(-t*2)+200)*np.exp(-t*6)*(t>.05))
     t=T(1.2); wav('fanfare', sum(((t>=s)&(t<e))*(np.sign(np.sin(2*np.pi*f*t))*.4+np.sin(2*np.pi*f*t))*np.exp(-(t-s)*3) for s,e,f in ((0,.15,523),(.15,.3,659),(.3,.45,784),(.45,1.2,1046))))
-palette(); hen('huhn_braun','brown','dbrown','dbrown'); hen('huhn_weiss','white','silver','grey'); chick(); pig(); penguin(); penguin_fly(); yeti(); club(); orca(); discs(); glove(); planks(); counter(); terrace(); hats(); pack(); city(); roof(); winter(); sounds()
+palette(); hen('huhn_braun','brown','dbrown','dbrown'); hen('huhn_weiss','white','silver','grey'); chick(); pig(); penguin(); penguin_fly(); yeti(); club(); orca(); aim(); discs(); glove(); planks(); counter(); terrace(); hats(); pack(); city(); roof(); winter(); sounds()

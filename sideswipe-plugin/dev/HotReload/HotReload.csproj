@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Builds without any download: the game's own Mono libraries serve as reference assemblies. -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>Autoball.HotReload</AssemblyName>
+    <RootNamespace>Sideswipe</RootNamespace>
+    <Version>0.3.0</Version>
+    <Managed>$(GameDir)\PummelParty_Data\Managed</Managed>
+    <FrameworkPathOverride>$(Managed)</FrameworkPathOverride>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <DebugType>none</DebugType>  <!-- wird weitergegeben, soll keine lokalen Pfade enthalten -->
+  </PropertyGroup>
+  <ItemGroup></ItemGroup>
+  <ItemGroup>
+    <GameRef Include="netstandard;System;System.Core;Assembly-CSharp;Rewired_Core;UnityEngine;UnityEngine.CoreModule;UnityEngine.PhysicsModule;UnityEngine.AudioModule;UnityEngine.ScreenCaptureModule;UnityEngine.AIModule;UnityEngine.UI;UnityEngine.UIModule;Unity.TextMeshPro;UnityEngine.TextRenderingModule;com.rlabrecque.steamworks.net" />
+    <Reference Include="@(GameRef)"><HintPath>$(Managed)\%(Identity).dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx"><HintPath>$(GameDir)\BepInEx\core\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(GameDir)\BepInEx\core\0Harmony.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

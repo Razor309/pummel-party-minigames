@@ -1,27 +1,21 @@
 {
   "variants": {
-    "A": { "modName": "MCP_Moorhuhn_A", "laneWalls": true },
-    "B": { "modName": "MCP_Moorhuhn_B", "laneWalls": false,
-      "weapon": { "cooldownSeconds": 0.8 },
-      "spawning": { "supplyFactor": 1.5, "targetsPerLane": 1, "refillOnHit": false, "intervalSeconds": { "min": 0.8 } } }
+    "A": {
+      "modName": "MCP_Moorhuhn_A", "laneWalls": true, "sameForAll": true, "plans": 8,
+      "shareOfShots": { "large": 0.90, "medium": 0.50, "friendly": 0.35, "small": 0.25 }
+    },
+    "B": {
+      "modName": "MCP_Moorhuhn_B", "laneWalls": false, "sameForAll": false, "plans": 12,
+      "shareOfShots": { "large": 0.43, "medium": 0.24, "friendly": 0.14, "small": 0.08 }
+    }
   },
   "round": { "rounds": 1, "durationSeconds": 90, "lanes": 8 },
-  "weapon": {
-    "cooldownSeconds": 1.0,
-    "shotsPerMagazine": 3,
-    "reloadSeconds": 2.0
-  },
-  "spawning": {
-    "targetsPerLane": 6,
-    "refillOnHit": true,
-    "intervalSeconds": { "min": 1.0, "max": 3.0 },
-    "riseSeconds": 0.2,
-    "sinkSeconds": 0.2
-  },
+  "weapon": { "cooldownSeconds": 0.8, "shotsPerMagazine": 3, "reloadSeconds": 2.0 },
+  "spawning": { "intervalDeviation": 0.20, "riseSeconds": 0.2, "sinkSeconds": 0.2, "gapSeconds": 0.3 },
   "targets": [
-    { "id": "large", "points": 10, "scale": 1.4, "weight": 48, "upSeconds": 3.0 },
-    { "id": "medium", "points": 20, "scale": 0.9, "weight": 27, "upSeconds": 2.2 },
-    { "id": "small", "points": 50, "scale": 0.5, "weight": 9, "upSeconds": 1.4 },
-    { "id": "friendly", "points": -20, "scale": 1.0, "weight": 16, "upSeconds": 2.5 }
+    { "id": "large", "points": 10, "scale": 1.4, "upSeconds": 3.0 },
+    { "id": "medium", "points": 20, "scale": 0.9, "upSeconds": 2.2 },
+    { "id": "small", "points": 50, "scale": 0.5, "upSeconds": 1.4 },
+    { "id": "friendly", "points": -20, "scale": 1.0, "upSeconds": 2.5 }
   ]
 }

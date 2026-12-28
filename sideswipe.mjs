@@ -1,4 +1,4 @@
-// Baut MCP_Sideswipe: fast leere Minigame-Mod, Arena, Autos und Ball kommen aus dem Plugin (sideswipe-plugin/). node sideswipe.mjs
+// Baut MCP_Sideswipe: fast leere Minigame-Mod, Arena, Autos und Ball kommen aus dem Plugin (plugins/sideswipe-plugin/). node sideswipe.mjs
 import { connect } from './lib/pmcp.mjs'; import { Builder, PROPS } from './lib/build.mjs';
 const m = await connect(); const t0 = Date.now(); const W = 34, H = 12; // Maße wie in der Plugin-Einstellung, nur für Kulisse und Vorschaubild
 try {

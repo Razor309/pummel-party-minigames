@@ -1,6 +1,6 @@
 // Baut MCP_Sideswipe: fast leere Minigame-Mod, Arena, Autos und Ball kommen aus dem Plugin (sideswipe-plugin/). node sideswipe.mjs
 import { connect } from './lib/pmcp.mjs'; import { Builder, PROPS } from './lib/build.mjs';
-const m = await connect(); const t0 = Date.now(); const W = 28, H = 12; // Maße wie in der Plugin-Einstellung, nur für Kulisse und Vorschaubild
+const m = await connect(); const t0 = Date.now(); const W = 34, H = 12; // Maße wie in der Plugin-Einstellung, nur für Kulisse und Vorschaubild
 try {
   const b = await new Builder(m).open('MCP_Sideswipe'); await b.import('palette', 'hochhaus_1', 'hochhaus_2', 'hochhaus_3', 'hochhaus_4', 'wolke');
   const mat = await b.material('palette', { _MainTex: b.assets.palette, _Glossiness: 0.15, _Metallic: 0 });
@@ -11,7 +11,7 @@ try {
   b.settings('minigameSettings', { NumberOfRounds: 1, EndConditions: 'Timer', PlacementCondition: 'MostPoints', ShowPlayerScore: true }); b.settings('minigameSettings', { RoundDuration: 120 });
   b.settings('playerSettings', { ChosenPlayerType: 'TopDown', canJump: true, canPunch: false, respawnEnabled: false, useHealth: false }); b.settings('playerSettings', { topDownCameraMode: 'Static', topDownCameraDistance: 20, topDownCameraViewAngle: 0, topDownCameraPositionOffset: { x: 0, y: H / 2, z: 0 } });
   b.settings('lighting', { preset: 'Evening' }); b.settings('music', { Music: await b.find('Action Music Loop', '', 'AudioClip'), MusicVolume: .3 });
-  b.settings('details', { description: 'Autoball: Schieß den Ball ins gegnerische Tor! Blau gegen Orange, 2 Minuten.\nStick oder A/D fahren, Leertaste springen (zweimal = Doppelsprung, mit Richtung = Flip), "Item benutzen" halten = Boost in Blickrichtung.\nDer Tank füllt sich am Boden, goldene Kugeln füllen ihn in der Luft. Mit Tempo rammst du Gegner weg. Jedes Tor gibt dem ganzen Team einen Punkt.\nACHTUNG: Jeder Mitspieler braucht das Sideswipe-Plugin in derselben Version.' });
+  b.settings('details', { description: 'Autoball: Schieß den Ball ins gegnerische Tor! Blau gegen Orange, 2 Minuten.\nStick/WASD fahren und zielen, Springen zweimal = Doppelsprung, mit Richtung = Flip, "Item benutzen" halten = Boost. Air Roll: LB/Umschalt halten, halbe Rolle: LT/E.\nBoost füllt sich an Boden, Wand und Decke. Räder an den Ball = neuer Flip. Mit gutem Timing: Red, Purple, Gold und White Shot.\nACHTUNG: Jeder Mitspieler braucht das Autoball-Plugin in derselben Version.' });
   // Die Arena gibt es erst im laufenden Spiel. Deshalb: Spielfoto machen, tools/titel.py foto.png assets/out/vorschau_sideswipe.png "AUTOBALL" "...", dann neu bauen
   if (b.file('vorschau_sideswipe')) { await b.import('vorschau_sideswipe'); b.settings('details', { previewImage: b.assets.vorschau_sideswipe }); } else console.log('Hinweis: noch kein Vorschaubild (assets/out/vorschau_sideswipe.png)');
   const v = await b.finish(); console.log('MCP_Sideswipe gebaut in', ((Date.now() - t0) / 1000).toFixed(0), 's', JSON.stringify(v).slice(0, 500));

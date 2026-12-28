@@ -15,24 +15,50 @@
   "variants": {
     "weit": {
       "modName": "MCP_Yeti_Weitschlag",
-      "rounds": 3,
-      "durationSeconds": 20,
+      "rounds": 5,
+      "durationSeconds": 15,
       "slap": {
-        "factor": 2,
-        "push": 25
+        "push": 30
       },
-      "bounce": 0.28,
-      "lengthMeters": 300,
-      "measureEvery": 5,
-      "noBounceUntil": 4,
+      "bounce": 0.42,
+      "lengthMeters": 360,
+      "measureEvery": 4,
+      "noBounceUntil": 5.5,
       "camera": {
         "mode": "Follow",
-        "distance": 15,
-        "angle": 8,
+        "distance": 22,
+        "angle": 10,
         "offset": [
-          4,
-          1,
+          5,
+          -2,
           0
+        ]
+      },
+      "bounceForward": 0.92,
+      "bounceZone": 1,
+      "meter": 0.4575,
+      "player": {
+        "gravity": 26,
+        "iceFriction": 24,
+        "flightGravity": 15
+      },
+      "start": {
+        "height": 12,
+        "ledgeX": -1.8,
+        "hop": [4.6, 3]
+      },
+      "hit": {
+        "step": 0.125,
+        "miss": 2.75,
+        "steepHeight": 11.8,
+        "forward": [[0, 32], [0.4, 40], [0.6, 43], [0.85, 43], [1.2, 43], [2.05, 40], [2.1, 36], [2.75, 30]],
+        "up": [
+          [0, 0],
+          [0.6, 0],
+          [1.2, 9.3],
+          [2.05, 14.2],
+          [2.1, 17.5],
+          [2.75, 21]
         ]
       }
     },

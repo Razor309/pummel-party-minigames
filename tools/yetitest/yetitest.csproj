@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Nur Entwicklung: Testspieler fuer den Yeti-Weitschlag, wird ueber den HotReload-Lader geladen. Nie weitergeben. -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework><AssemblyName>YetiTest</AssemblyName>
+    <Managed>$(GameDir)\PummelParty_Data\Managed</Managed><FrameworkPathOverride>$(Managed)</FrameworkPathOverride>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages><DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute><DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <GameRef Include="netstandard;System;System.Core;Assembly-CSharp;UnityEngine;UnityEngine.CoreModule;UnityEngine.PhysicsModule;UnityEngine.ScreenCaptureModule" />
+    <Reference Include="@(GameRef)"><HintPath>$(Managed)\%(Identity).dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

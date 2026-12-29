@@ -1,0 +1,16 @@
+{
+  "_hinweis": "Zeiten in Sekunden, Längen in Metern. (V) = im Originalvideo gemessen, sonst geschätzt. Herleitung: Konzept One in the Chamber",
+  "modName": "MCP_Letzte_Kugel",
+  "testName": "MCP_Letzte_Kugel_Test",
+  "round": { "rounds": 1, "durationSeconds": 120, "pointsPerKill": 100, "pointsToWin": 1000 },
+  "respawn": { "seconds": 2.0, "invulnerableSeconds": 1.0 },
+  "gun": { "refillSeconds": 0.3, "cooldownSeconds": 0.3, "scale": 1.5, "heldPosition": [0, 0, 0], "heldRotation": [0, 0, 0] },
+  "punch": { "pauseSeconds": 0.9 },
+  "player": { "speed": 7, "jump": true },
+  "camera": "ThirdPerson",
+  "scan": { "everySeconds": 20, "showSeconds": 1.0, "startHeight": 2.4 },
+  "knife": true,
+  "confetti": false,
+  "message": { "text": "+1 KUGEL", "seconds": 1.0 },
+  "volumes": { "refill": 0.9, "scan": 0.5, "music": 0.12 }
+}

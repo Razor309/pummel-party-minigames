@@ -9,6 +9,11 @@ Baut die Minigames für den Mod-Editor von Pummel Party 1.14.1k. Jedes Skript ba
 | `yeti.mjs weit`, `yeti.mjs orca` | `MCP_Yeti_Weitschlag`, `MCP_Yeti_OrcaSlap` |
 | `slapparty2.mjs` | `MCP_Slap_Party_2` (braucht das Plugin) |
 | `sideswipe.mjs` | `MCP_Sideswipe` (Autoball, braucht das Plugin) |
+| `hoops.mjs` | `MCP_Hoops` (Autokorb, braucht das Autoball-Plugin ab 0.4.0) |
+| `chamber.mjs`, `chamber.mjs test` | `MCP_Letzte_Kugel` und der Prüfstand `MCP_Letzte_Kugel_Test` (ohne Plugin) |
+| `dodgeball.mjs` | `MCP_Dodgeball` (braucht das Plugin) |
+| `blobvolley.mjs` | `MCP_Blob_Volley` (braucht das Plugin) |
+| `haxball.mjs` | `MCP_Scheibenkick` (braucht das Plugin) |
 
 - `*.params.json`: Werte zum Einstellen
 - `lib/`: Verbindung zum Editor und Baukasten

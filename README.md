@@ -26,7 +26,7 @@ Baut die Minigames für den Mod-Editor von Pummel Party 1.14.1k. Jedes Skript ba
 - `assets/`: selbst erzeugte Modelle, Bilder und Töne (`make_assets.py`, `make_slapparty2.py`), Ergebnisse in `assets/out/`
 - `tools/`: Helfer zum Testen, Messen und für die Anleitung
 - `installer/`: Installationsassistent für Mitspieler, siehe unten
-- `tools/autoball-dev/`, `tools/yetitest/`: nur zum Entwickeln, nie an Mitspieler weitergeben
+- `tools/autoball-dev/`, `tools/yetitest/`, `tools/onlinetest/`: nur zum Entwickeln, nie an Mitspieler weitergeben
 
 Die Plugins für Autoball und Slap Party 2 haben ein eigenes Repo, `pummel-party-autoball-plugin`. Es gehört als Ordner `plugins/` hierher und wird hier nicht mitversioniert.
 

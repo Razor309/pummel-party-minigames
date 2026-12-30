@@ -3,6 +3,7 @@
   "modName": "MCP_Letzte_Kugel",
   "testName": "MCP_Letzte_Kugel_Test",
   "round": { "rounds": 1, "durationSeconds": 120, "pointsPerKill": 100, "pointsToWin": 1000 },
+  "startLock": { "seconds": 1.5, "text": "WAFFE GESICHERT" },
   "respawn": { "seconds": 2.0, "invulnerableSeconds": 1.0 },
   "gun": { "refillSeconds": 0.3, "cooldownSeconds": 0.3, "scale": 1.5, "heldPosition": [0, 0, 0], "heldRotation": [0, 0, 0] },
   "punch": { "pauseSeconds": 0.9 },

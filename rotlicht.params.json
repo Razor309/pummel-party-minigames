@@ -1,0 +1,23 @@
+{
+  "_hinweis": "Zeiten in Sekunden, Längen in Metern. (V) = im Originalvideo gemessen, (R) = gerechnet, sonst geschätzt. Herleitung: Konzept Rotes Licht grünes Licht",
+  "modName": "MCP_Eulenblick",
+  "testName": "MCP_Eulenblick_Test",
+  "phases": { "greenMin": 1.0, "greenMax": 3.5, "redMin": 3.5, "redMax": 5.0, "grace": 0.8, "cycles": 18, "headTurn": 0.3 },
+  "grid": { "stripe": 0.5, "top": 0.3, "bottom": -0.2 },
+  "track": { "length": 90, "width": 16, "bank": 6, "goal": 10, "goalGap": 1.0 },
+  "player": { "speed": 7, "acceleration": 20, "deceleration": 14, "stepOffset": 0.1, "jump": true, "jumpSpeed": 7, "gravity": 25, "gravityRed": 200 },
+  "respawn": { "seconds": 1.0, "invulnerableSeconds": 0.2 },
+  "round": { "durationSeconds": 75 },
+  "score": { "lines": 9, "pointsPerLine": 10 },
+  "push": { "speed": 6, "pauseSeconds": 0.75 },
+  "owl": { "scale": 1.7 },
+  "fog": { "start": 60, "end": 500 },
+  "volumes": { "green": 0.55, "red": 1.0, "click": 0.35, "wind": 0.25, "caught": 1.0, "goal": 0.9, "push": 0.8 },
+  "texts": {
+    "_hinweis": "Im Spiel steht vorerst nur Deutsch. Englisch liegt für die geplante Umstellung bereit",
+    "de": { "title": "EULENBLICK", "subtitle": "Bei Grün rennen, bei Rot stehen", "caught": "ERWISCHT!",
+      "description": "Eulenblick: Wer zuerst über die rote Linie kommt, gewinnt.\nGrüner Pfeil: rennen! Roter Balken: stehen bleiben. Wer sich bewegt, während die Eule schaut, muss zurück zum Start.\nEis ist glatt: Gegenlenken bremst schneller als Loslassen.\nBei Grün darf geschubst werden (Taste „Item benutzen“).\nBots können nicht stehen bleiben, sie laufen nur mit." },
+    "en": { "title": "OWL WATCH", "subtitle": "Run on green, freeze on red", "caught": "CAUGHT!",
+      "description": "Owl Watch: First one across the red line wins.\nGreen arrow: run! Red bar: freeze. Move while the owl is watching and you go back to the start.\nIce is slippery: steering back stops you faster than letting go.\nYou may shove others on green (\"Use Item\").\nBots cannot freeze, they just run along." }
+  }
+}

@@ -38,7 +38,8 @@ Ein Windows-Assistent in vier Schritten für neue Mitspieler. Er sucht den Spiel
 |---|---|
 | `Installer.ps1` | der Assistent (Windows PowerShell 5.1) |
 | `Installieren.cmd` | startet ihn per Doppelklick |
-| `paket.py` | packt beides mit dem neuesten `Minigame-Plugins-<Datum>.zip` nach `../weitergabe/Pummel-Party-Minigames-Installer-<Datum>.zip` |
+| `Deinstaller.ps1`, `Deinstallieren.cmd` | entfernen unsere Plugins samt Einstellungen und BepInEx. Liegen fremde Plugins im Spielordner, bleiben sie und BepInEx stehen |
+| `paket.py` | packt alles mit dem neuesten `Minigame-Plugins-<Datum>.zip` nach `../weitergabe/Pummel-Party-Minigames-Installer-<Datum>.zip` |
 | `test.ps1` | prüft das fertige Paket an nachgebauten Spielordnern |
 
 Nach jedem neuen Plugin-Paket (`plugins/paket-alle.py`) neu packen und prüfen, sonst steckt im Assistenten der alte Stand:
@@ -49,3 +50,9 @@ powershell -NoProfile -STA -ExecutionPolicy Bypass -File installer/test.ps1 -Arb
 ```
 
 `test.ps1` braucht das installierte Spiel mit BepInEx und liest es nur. Der BepInEx-Download selbst wird darin nicht ausgeführt, nur Adresse und Prüfsumme werden abgefragt.
+
+## Lizenz
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md): Du darfst alles hier nutzen, ändern und weitergeben, aber nicht kommerziell. Gib dabei die Lizenz und die Zeile „Required Notice“ mit.
+
+Inoffizielles Fanprojekt. Pummel Party, BepInEx und die Spiele, die als Vorbild dienten, gehören ihren jeweiligen Rechteinhabern und fallen nicht unter diese Lizenz.

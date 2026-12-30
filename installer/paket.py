@@ -12,6 +12,8 @@ def crlf(name):
 
 files = {
     'Installieren.cmd': crlf('Installieren.cmd').encode('ascii'),
+    'Deinstallieren.cmd': crlf('Deinstallieren.cmd').encode('ascii'),
+    'Dateien/Deinstaller.ps1': crlf('Deinstaller.ps1').encode('utf-8-sig'),
     'Dateien/Installer.ps1': crlf('Installer.ps1').encode('utf-8-sig'),  # Windows PowerShell liest Umlaute nur mit BOM richtig
     f'Dateien/{plugins.name}': plugins.read_bytes()}
 for n, d in files.items():

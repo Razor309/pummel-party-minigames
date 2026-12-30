@@ -77,6 +77,37 @@ $U.Weiter.PerformClick(); Pruefe 'Seite Abonnieren' ($U.Seite -eq 2); Bild '4-ab
 $U.Weiter.PerformClick(); Pruefe 'Seite Fertig' ($U.Seite -eq 3); Bild '5-fertig'
 $U.Weiter.PerformClick(); Pruefe 'Schließen beendet das Fenster' ($U.Fenster.IsDisposed)
 
+# Deinstallieren
+. ([Management.Automation.WildcardPattern]::Escape("$paket\Dateien\Deinstaller.ps1")) -NurFunktionen
+function Get-Datei($Url, $Ziel) { [IO.File]::Copy("$Arbeit\bep.zip", $Ziel) }  # das Laden oben hat beides zurückgesetzt
+$script:BepSha256 = (Get-FileHash -LiteralPath "$Arbeit\bep.zip" -Algorithm SHA256).Hash
+function Inhalt($O) { @([IO.Directory]::GetFileSystemEntries($O) | ForEach-Object { [IO.Path]::GetFileName($_) } | Sort-Object) -join ',' }
+$e = Neu 'Weg [alles] ä'; [void][IO.Directory]::CreateDirectory("$e\PummelParty_Data"); [IO.File]::WriteAllText("$e\PummelParty_Data\spiel.dat", 'x')
+Pruefe 'ohne Installation passiert nichts' ((Remove-Minigames $e) -eq 'nichts' -and (Inhalt $e) -eq 'PummelParty.exe,PummelParty_Data')
+Install-Minigames $e $stumm; [void][IO.Directory]::CreateDirectory("$e\BepInEx\config"); [IO.File]::WriteAllText("$e\BepInEx\config\freizeit.dodgeball.cfg", 'x'); [IO.File]::WriteAllText("$e\BepInEx\LogOutput.log", 'x')
+Pruefe 'alles entfernt, Spiel bleibt' ((Remove-Minigames $e) -eq 'alles' -and (Inhalt $e) -eq 'PummelParty.exe,PummelParty_Data' -and [IO.File]::Exists("$e\PummelParty_Data\spiel.dat"))
+Install-Minigames $e $stumm; Pruefe 'danach wieder installierbar' ([IO.File]::Exists("$e\winhttp.dll"))
+
+$g = Neu 'Fremd'; Install-Minigames $g $stumm
+foreach ($n in 'plugins\Fremdes\Fremd.dll', 'plugins\Dodgeball\eigene-notiz.txt', 'config\fremd.cfg', 'config\freizeit.dodgeball.cfg') { [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName("$g\BepInEx\$n")); [IO.File]::WriteAllText("$g\BepInEx\$n", 'x') }
+Pruefe 'fremde Plugins: BepInEx bleibt' ((Remove-Minigames $g) -eq 'plugins' -and (Get-BepInExVersion $g) -eq $BepVersion -and [IO.File]::Exists("$g\doorstop_config.ini"))
+Pruefe 'fremde Dateien bleiben' (-not ('plugins\Fremdes\Fremd.dll', 'plugins\Dodgeball\eigene-notiz.txt', 'config\fremd.cfg' | Where-Object { -not [IO.File]::Exists("$g\BepInEx\$_") }))
+Pruefe 'unsere Dateien sind weg' (-not ($namen | Where-Object { [IO.File]::Exists("$g\$_") }) -and -not [IO.File]::Exists("$g\BepInEx\config\freizeit.dodgeball.cfg") -and -not [IO.Directory]::Exists("$g\BepInEx\plugins\Farbflucht"))
+Pruefe 'zweiter Lauf meldet nichts' ((Remove-Minigames $g) -eq 'nichts')
+
+$h = Neu 'Gesperrt'; Install-Minigames $h $stumm; [IO.File]::WriteAllText("$h\changelog.txt", 'vom Spiel')
+$sperre = [IO.File]::Open("$h\BepInEx\core\0Harmony.dll", 'Open', 'Read', 'None')
+Pruefe 'gesperrte Datei meldet Fehler beim Entfernen' ((Fehlertext { Remove-Minigames $h }) -ne ''); $sperre.Dispose()
+Pruefe 'zweiter Versuch räumt auf, fremdes changelog.txt bleibt' ((Remove-Minigames $h) -eq 'alles' -and (Inhalt $h) -eq 'changelog.txt,PummelParty.exe')
+
+# Dialog mit vorgegebenen Antworten, ohne Fenster und ohne Steam
+$script:fragen = @(); $script:antworten = @('No'); $script:geoeffnet = $null
+function Show-Frage($Text, $Knoepfe, $Zeichen) { $script:fragen += $Text; $a, $script:antworten = $script:antworten; $a }
+function Start-Process($Ziel) { $script:geoeffnet = $Ziel }
+Start-Deinstallation $e; Pruefe 'Nein ändert nichts' ($script:fragen.Count -eq 1 -and [IO.File]::Exists("$e\winhttp.dll"))
+$script:fragen = @(); $script:antworten = @('Yes', 'Yes')
+Start-Deinstallation $e; Pruefe 'Ja entfernt alles und öffnet die Kollektion' ($script:fragen[1] -like '*BepInEx sind entfernt*' -and $script:geoeffnet -eq $KollektionInSteam -and -not [IO.Directory]::Exists("$e\BepInEx"))
+
 # Echte Adresse nur abfragen (HEAD), nichts laden
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 $r = Invoke-WebRequest -Uri $BepUrl -Method Head -UseBasicParsing -TimeoutSec 30

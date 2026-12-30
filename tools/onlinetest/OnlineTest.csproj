@@ -8,7 +8,7 @@
     <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute><DebugType>none</DebugType><NoWarn>CS0618;CS0649</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <GameRef Include="netstandard;System;System.Core;Assembly-CSharp;Rewired_Core;UnityEngine;UnityEngine.CoreModule;UnityEngine.AudioModule;UnityEngine.PhysicsModule;UnityEngine.ScreenCaptureModule" />
+    <GameRef Include="netstandard;System;System.Core;Assembly-CSharp;Rewired_Core;UnityEngine;UnityEngine.CoreModule;UnityEngine.AudioModule;UnityEngine.PhysicsModule;UnityEngine.ScreenCaptureModule;UnityEngine.UI;Unity.TextMeshPro" />
     <Reference Include="@(GameRef)"><HintPath>$(Managed)\%(Identity).dll</HintPath><Private>false</Private></Reference>
     <Reference Include="BepInEx"><HintPath>$(GameDir)\BepInEx\core\BepInEx.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="0Harmony"><HintPath>$(GameDir)\BepInEx\core\0Harmony.dll</HintPath><Private>false</Private></Reference>

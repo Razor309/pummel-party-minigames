@@ -14,6 +14,12 @@ Baut die Minigames für den Mod-Editor von Pummel Party 1.14.1k. Jedes Skript ba
 | `dodgeball.mjs` | `MCP_Dodgeball` (braucht das Plugin) |
 | `blobvolley.mjs` | `MCP_Blob_Volley` (braucht das Plugin) |
 | `haxball.mjs` | `MCP_Scheibenkick` (braucht das Plugin) |
+| `rotlicht.mjs test` | der Prüfstand `MCP_Eulenblick_Test` (Rotes Licht, grünes Licht, ohne Plugin) |
+| `rotlicht.mjs`, `rotlicht.mjs punkte` | `MCP_Eulenblick` und die Fassung ohne Gitter `MCP_Eulenblick_Punkte` zum Prüfen von Ziel und Punkten |
+| `farbflucht.mjs` | `MCP_Farbflucht` (Runbow, braucht das Plugin) |
+| `gungame.mjs`, `gungame.mjs test` | `MCP_Waffenleiter` und der Prüfstand `MCP_Waffenleiter_Test` (Gun Game, braucht das Plugin) |
+| `pfeilhagel.mjs` | `MCP_Pfeilhagel` (TowerFall, braucht das Plugin) |
+| `vollschwung.mjs` | `MCP_Vollschwung` (Lethal League, braucht das Plugin) |
 
 - `*.params.json`: Werte zum Einstellen
 - `lib/`: Verbindung zum Editor und Baukasten

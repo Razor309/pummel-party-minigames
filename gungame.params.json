@@ -1,0 +1,19 @@
+{
+  "_hinweis": "Zeiten in Sekunden, Längen in Metern. doubleKillWeapons: Die ersten so vielen Waffen brauchen zwei Kills, 0 bis 6. Schaden, Schusspausen, Stich und Waffentausch stehen nicht hier, sondern im Plugin (Konfiguration freizeit.waffenleiter.cfg, Abschnitt Werte)",
+  "modName": "MCP_Waffenleiter",
+  "testName": "MCP_Waffenleiter_Test",
+  "round": { "rounds": 1, "durationSeconds": 120, "doubleKillWeapons": 4 },
+  "respawn": { "seconds": 2.0, "invulnerableSeconds": 1.0 },
+  "player": { "speed": 7, "jump": true, "health": 10 },
+  "camera": "ThirdPerson",
+  "weapons": [
+    { "name": "Pistole", "scale": 1.5, "sound": "GunEquip", "position": [0, 0, 0], "rotation": [0, 0, 0] },
+    { "name": "Doppelflinte", "scale": 1.25, "sound": "ShotgunReload", "position": [0, 0, 0], "rotation": [0, 0, 0] },
+    { "name": "Maschinenpistole", "scale": 1.35, "sound": "GunEquip", "position": [0, 0, 0], "rotation": [0, 0, 0] },
+    { "name": "Gewehr", "scale": 1.2, "sound": "GunEquip", "position": [0, 0, 0], "rotation": [0, 0, 0] },
+    { "name": "Scharfschuetzengewehr", "scale": 1.15, "sound": "GunEquip", "position": [0, 0, 0], "rotation": [0, 0, 0] },
+    { "name": "Strahler", "scale": 1.3, "sound": "GunEquip", "position": [0, 0, 0], "rotation": [0, 0, 0] },
+    { "name": "Goldenes_Messer", "scale": 1.5, "sound": "SwordUnsheathe", "position": [0, 0, 0], "rotation": [0, 0, 0] }
+  ],
+  "volumes": { "music": 0.12 }
+}

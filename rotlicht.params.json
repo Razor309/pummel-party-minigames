@@ -16,8 +16,8 @@
   "texts": {
     "_hinweis": "Im Spiel steht vorerst nur Deutsch. Englisch liegt für die geplante Umstellung bereit",
     "de": { "title": "EULENBLICK", "subtitle": "Bei Grün rennen, bei Rot stehen", "caught": "ERWISCHT!",
-      "description": "Eulenblick: Wer zuerst über die rote Linie kommt, gewinnt.\nGrüner Pfeil: rennen! Roter Balken: stehen bleiben. Wer sich bewegt, während die Eule schaut, muss zurück zum Start.\nEis ist glatt: Gegenlenken bremst schneller als Loslassen.\nBei Grün darf geschubst werden (Taste „Item benutzen“).\nBots können nicht stehen bleiben, sie laufen nur mit." },
+      "description": "Sei der erste Spieler, der die rote Linie überquert! Laufe nur beim grünen Pfeil und bleib beim roten Balken stehen. Sei vorsichtig – wenn du dich bewegst, während die Eule schaut, musst du zurück zum Start! Auf dem Eis bremst du am schnellsten, wenn du gegenlenkst. Bei Grün kannst du andere Spieler wegstoßen, indem du sie schlägst.\n<color=yellow>Bots können nicht stehen bleiben und laufen nur mit.</color>" },
     "en": { "title": "OWL WATCH", "subtitle": "Run on green, freeze on red", "caught": "CAUGHT!",
-      "description": "Owl Watch: First one across the red line wins.\nGreen arrow: run! Red bar: freeze. Move while the owl is watching and you go back to the start.\nIce is slippery: steering back stops you faster than letting go.\nYou may shove others on green (\"Use Item\").\nBots cannot freeze, they just run along." }
+      "description": "Be the first player to cross the red line! Only run on the green arrow and stand still on the red bar. Be careful – if you move while the owl is watching, you go back to the start! On the ice you stop fastest by steering the other way. On green you can shove other players by punching them.\n<color=yellow>Bots cannot stand still and only run along.</color>" }
   }
 }

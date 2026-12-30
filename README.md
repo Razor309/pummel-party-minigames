@@ -25,6 +25,27 @@ Baut die Minigames für den Mod-Editor von Pummel Party 1.14.1k. Jedes Skript ba
 - `lib/`: Verbindung zum Editor und Baukasten
 - `assets/`: selbst erzeugte Modelle, Bilder und Töne (`make_assets.py`, `make_slapparty2.py`), Ergebnisse in `assets/out/`
 - `tools/`: Helfer zum Testen, Messen und für die Anleitung
+- `installer/`: Installationsassistent für Mitspieler, siehe unten
 - `tools/autoball-dev/`, `tools/yetitest/`: nur zum Entwickeln, nie an Mitspieler weitergeben
 
 Die Plugins für Autoball und Slap Party 2 haben ein eigenes Repo, `pummel-party-autoball-plugin`. Es gehört als Ordner `plugins/` hierher und wird hier nicht mitversioniert.
+
+## Installationsassistent
+
+Ein Windows-Assistent in vier Schritten für neue Mitspieler. Er sucht den Spielordner über Steam, lädt BepInEx 5.4.23.5 von GitHub (mit Prüfsumme), kopiert die Plugins und öffnet die Steam-Kollektion. „Alle abonnieren“ klickt jeder selbst.
+
+| Datei in `installer/` | Zweck |
+|---|---|
+| `Installer.ps1` | der Assistent (Windows PowerShell 5.1) |
+| `Installieren.cmd` | startet ihn per Doppelklick |
+| `paket.py` | packt beides mit dem neuesten `Minigame-Plugins-<Datum>.zip` nach `../weitergabe/Pummel-Party-Minigames-Installer-<Datum>.zip` |
+| `test.ps1` | prüft das fertige Paket an nachgebauten Spielordnern |
+
+Nach jedem neuen Plugin-Paket (`plugins/paket-alle.py`) neu packen und prüfen, sonst steckt im Assistenten der alte Stand:
+
+```powershell
+python installer/paket.py
+powershell -NoProfile -STA -ExecutionPolicy Bypass -File installer/test.ps1 -Arbeit $env:TEMP
+```
+
+`test.ps1` braucht das installierte Spiel mit BepInEx und liest es nur. Der BepInEx-Download selbst wird darin nicht ausgeführt, nur Adresse und Prüfsumme werden abgefragt.

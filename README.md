@@ -32,24 +32,35 @@ Die Plugins für Autoball und Slap Party 2 haben ein eigenes Repo, `pummel-party
 
 ## Installationsassistent
 
-Ein Windows-Assistent in vier Schritten für neue Mitspieler. Er sucht den Spielordner über Steam, lädt BepInEx 5.4.23.5 von GitHub (mit Prüfsumme), kopiert die Plugins und öffnet die Steam-Kollektion. „Alle abonnieren“ klickt jeder selbst.
+Ein Windows-Assistent in vier Schritten für neue Mitspieler. Er sucht den Spielordner über Steam, lädt BepInEx 5.4.23.5 (mit Prüfsumme) und das neueste Plugin-Paket von GitHub, installiert beides und öffnet die Steam-Kollektion. „Alle abonnieren“ klickt jeder selbst.
 
 | Datei in `installer/` | Zweck |
 |---|---|
 | `Installer.ps1` | der Assistent (Windows PowerShell 5.1) |
 | `Installieren.cmd` | startet ihn per Doppelklick |
 | `Deinstaller.ps1`, `Deinstallieren.cmd` | entfernen unsere Plugins samt Einstellungen und BepInEx. Liegen fremde Plugins im Spielordner, bleiben sie und BepInEx stehen |
-| `paket.py` | packt alles mit dem neuesten `Minigame-Plugins-<Datum>.zip` nach `../weitergabe/Pummel-Party-Minigames-Installer-<Datum>.zip` |
+| `paket.py` | packt alles nach `../weitergabe/Pummel-Party-Minigames-Installer.zip`, ohne die Plugins |
 | `test.ps1` | prüft das fertige Paket an nachgebauten Spielordnern |
 
-Nach jedem neuen Plugin-Paket (`plugins/paket-alle.py`) neu packen und prüfen, sonst steckt im Assistenten der alte Stand:
+**Neue Plugin-Version verteilen:** Der Assistent bleibt gleich, es braucht nur ein neues Release im Plugin-Repo. Mitspieler starten dann „Installieren“ noch einmal. Der letzte Befehl veröffentlicht sofort für alle:
+
+```bash
+cd plugins
+python paket-alle.py
+bash paket-release.sh ../../weitergabe/Minigame-Plugins-<Datum>.zip               # nur prüfen
+bash paket-release.sh ../../weitergabe/Minigame-Plugins-<Datum>.zip --ausfuehren  # veröffentlichen
+```
+
+Der Assistent nimmt immer das neueste Release (`releases/latest`) mit der Datei `Minigame-Plugins.zip`. Andere Releases im Plugin-Repo deshalb nur mit `--latest=false` anlegen. Welche Dateien zum Paket gehören, steht in `Minigame-Plugins.txt`: Danach entfernt ein Update weggefallene Plugins, und der Deinstaller weiß, was er löschen darf.
+
+**Assistent selbst geändert:** neu packen, prüfen und die ZIP neu verteilen:
 
 ```powershell
 python installer/paket.py
 powershell -NoProfile -STA -ExecutionPolicy Bypass -File installer/test.ps1 -Arbeit $env:TEMP
 ```
 
-`test.ps1` braucht das installierte Spiel mit BepInEx und liest es nur. Der BepInEx-Download selbst wird darin nicht ausgeführt, nur Adresse und Prüfsumme werden abgefragt.
+`test.ps1` braucht das installierte Spiel mit BepInEx und liest es nur. Die Downloads selbst werden darin nicht ausgeführt, nur die Adressen, die Prüfsumme von BepInEx und die Größe des Plugin-Pakets werden abgefragt.
 
 ## Lizenz
 

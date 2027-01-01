@@ -1,5 +1,5 @@
 ﻿# Installationsassistent für unsere Pummel-Party-Minigames (Windows PowerShell 5.1).
-# Legt nur Dateien im Spielordner ab: BepInEx von GitHub (feste Version, geprüfte Prüfsumme) und die Plugins aus der ZIP daneben.
+# Legt nur Dateien im Spielordner ab: BepInEx (feste Version, geprüfte Prüfsumme) und das neueste Plugin-Paket, beides von GitHub.
 param([string]$Spielordner, [switch]$NurLaden)  # NurLaden: nur die Funktionen bereitstellen (für test.ps1)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing, System.IO.Compression, System.IO.Compression.FileSystem
@@ -10,7 +10,7 @@ $script:KollektionInSteam = 'steam://url/CommunityFilePage/3864942650'
 $script:BepVersion = '5.4.23.5'
 $script:BepUrl = 'https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.5/BepInEx_win_x64_5.4.23.5.zip'
 $script:BepSha256 = '82f9878551030f54657792c0740d9d51a09500eeae1fba21106b0c441e6732c4'
-$script:PaketOrdner = $PSScriptRoot
+$script:PluginUrl = 'https://github.com/Razor309/pummel-party-autoball-plugin/releases/latest/download/Minigame-Plugins.zip'
 
 function Test-Spielordner([string]$Ordner) {
     return [bool]($Ordner -and [IO.File]::Exists([IO.Path]::Combine($Ordner, 'PummelParty.exe')))
@@ -61,17 +61,40 @@ function Get-BepInExVersion([string]$Ordner) {
     }
 }
 
-function Get-PluginPaket {
-    $z = @([IO.Directory]::GetFiles($PaketOrdner, 'Minigame-Plugins-*.zip'))
-    if ($z.Count -ne 1) { throw 'Das Plugin-Paket fehlt. Entpacke die ganze ZIP-Datei von Daniel und starte "Installieren" daraus noch einmal.' }
-    return $z[0]
+function Get-PaketInfo([string]$Ordner) { return [IO.Path]::Combine($Ordner, 'BepInEx\plugins\Minigame-Plugins.txt') }
+
+# Volle Pfade der Dateien, die laut Minigame-Plugins.txt zu unserem Paket gehören.
+function Get-UnsereDateien([string]$Ordner) {
+    $info = Get-PaketInfo $Ordner
+    if (-not [IO.File]::Exists($info)) { return }
+    foreach ($z in [IO.File]::ReadAllLines($info)) {
+        if ($z -match '^BepInEx/plugins/[^:]+$' -and $z -notmatch '\.\.') { [IO.Path]::Combine($Ordner, $z.Replace('/', '\')) }
+    }
 }
 
-function Get-Datei([string]$Url, [string]$Ziel) {
+function Remove-Datei([string]$Datei) {
+    [IO.File]::Delete($Datei)
+    $eltern = [IO.Path]::GetDirectoryName($Datei)
+    if ($eltern -like '*\plugins\*' -and -not [IO.Directory]::GetFileSystemEntries($eltern).Count) { [IO.Directory]::Delete($eltern) }
+}
+
+# Bricht ab, wenn die ZIP beschädigt ist oder etwas außerhalb des Plugin-Ordners ablegen will.
+function Test-PluginPaket([string]$Zip) {
+    try { $archiv = [IO.Compression.ZipFile]::OpenRead($Zip) }
+    catch { throw 'Das geladene Plugin-Paket ist beschädigt. Es wurde nichts installiert. Versuch es noch einmal.' }
+    try {
+        $namen = @($archiv.Entries | ForEach-Object { $_.FullName.Replace('\', '/') })
+        if ($namen -notcontains 'BepInEx/plugins/Minigame-Plugins.txt' -or ($namen | Where-Object { $_ -notlike 'BepInEx/plugins/*' -or $_ -match '\.\.' })) {
+            throw 'Das geladene Plugin-Paket hat einen unerwarteten Inhalt. Es wurde nichts installiert. Sag Daniel Bescheid.'
+        }
+    } finally { $archiv.Dispose() }
+}
+
+function Get-Datei([string]$Url, [string]$Ziel, [string]$Was) {
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
     $ProgressPreference = 'SilentlyContinue'
     try { Invoke-WebRequest -Uri $Url -OutFile $Ziel -UseBasicParsing -TimeoutSec 60 }
-    catch { throw "BepInEx ließ sich nicht von GitHub laden. Prüfe deine Internetverbindung und versuch es noch einmal.`r`n($($_.Exception.Message))" }
+    catch { throw "$Was ließ sich nicht von GitHub laden. Prüfe deine Internetverbindung und versuch es noch einmal.`r`n($($_.Exception.Message))" }
 }
 
 # Entpackt eine ZIP in den Spielordner und ersetzt vorhandene Dateien.
@@ -97,11 +120,26 @@ function Expand-InSpielordner([string]$Zip, [string]$Ordner) {
 function Install-Minigames([string]$Ordner, [scriptblock]$Melde) {
     if (-not (Test-Spielordner $Ordner)) { throw 'In diesem Ordner liegt keine PummelParty.exe.' }
     if (Test-SpielLaeuft $Ordner) { throw 'Pummel Party läuft noch. Beende das Spiel und klicke dann auf "Noch einmal".' }
-    $paket = Get-PluginPaket
     $probe = [IO.Path]::Combine($Ordner, 'schreibtest-' + [guid]::NewGuid().ToString('N'))
     try { [IO.File]::WriteAllText($probe, ''); [IO.File]::Delete($probe) }
     catch { throw 'Windows lässt in diesem Ordner kein Schreiben zu. Schließe den Assistenten, klicke mit der rechten Maustaste auf "Installieren" und wähle "Als Administrator ausführen".' }
 
+    $paket = [IO.Path]::Combine([IO.Path]::GetTempPath(), 'pummel-' + [guid]::NewGuid().ToString('N') + '.zip')
+    try {
+        & $Melde 'Lade die neuesten Minigame-Plugins von GitHub ...'
+        Get-Datei $PluginUrl $paket 'Das Plugin-Paket'
+        Test-PluginPaket $paket  # erst prüfen, dann den Spielordner anfassen
+        Install-BepInEx $Ordner $Melde
+        $vorher = @(Get-UnsereDateien $Ordner)
+        Expand-InSpielordner $paket $Ordner
+        $jetzt = @(Get-UnsereDateien $Ordner)
+        if ($jetzt.Count) { foreach ($d in $vorher) { if ($jetzt -notcontains $d -and [IO.File]::Exists($d)) { Remove-Datei $d } } }  # Plugins, die nicht mehr dazugehören
+    } finally { [IO.File]::Delete($paket) }
+    $stand = [regex]::Match([IO.File]::ReadAllText((Get-PaketInfo $Ordner)), 'Stand (\d{4})-(\d\d)-(\d\d)')
+    & $Melde "Fertig: Plugins vom $($stand.Groups[3].Value).$($stand.Groups[2].Value).$($stand.Groups[1].Value) sind installiert."
+}
+
+function Install-BepInEx([string]$Ordner, [scriptblock]$Melde) {
     $da = Get-BepInExVersion $Ordner
     if ($da -and $da -notlike '5.*') { throw "Im Spielordner liegt BepInEx $da. Unsere Plugins brauchen Version 5. Frag Daniel, bevor du etwas löschst." }
     if ($da -eq $BepVersion) { & $Melde "BepInEx $BepVersion ist schon da." }
@@ -109,15 +147,12 @@ function Install-Minigames([string]$Ordner, [scriptblock]$Melde) {
         & $Melde "Lade BepInEx $BepVersion von GitHub ..."
         $temp = [IO.Path]::Combine([IO.Path]::GetTempPath(), 'pummel-' + [guid]::NewGuid().ToString('N') + '.zip')
         try {
-            Get-Datei $BepUrl $temp
+            Get-Datei $BepUrl $temp 'BepInEx'
             if ((Get-FileHash -LiteralPath $temp -Algorithm SHA256).Hash -ne $BepSha256) { throw 'Die geladene BepInEx-Datei ist beschädigt oder verändert. Es wurde nichts installiert. Versuch es noch einmal.' }
             Expand-InSpielordner $temp $Ordner
         } finally { [IO.File]::Delete($temp) }
         & $Melde 'BepInEx ist installiert.'
     }
-    & $Melde 'Installiere die Minigame-Plugins ...'
-    Expand-InSpielordner $paket $Ordner
-    & $Melde ('Fertig: ' + [IO.Path]::GetFileNameWithoutExtension($paket))
 }
 
 function Write-Protokoll([string]$Zeile) { $U.Log.AppendText($Zeile + "`r`n"); $U.Fenster.Refresh() }
@@ -135,7 +170,7 @@ function Show-Seite([int]$Nr) {
         0 {
             $gut = Test-Spielordner $U.Pfad.Text
             $U.Titel.Text = 'Spielordner'
-            $U.Text.Text = "Dieser Assistent lädt BepInEx $BepVersion von GitHub und kopiert unsere Plugins in den Spielordner. Beende Pummel Party vorher.`r`n`r`n" + $(if ($gut) { 'Pummel Party wurde hier gefunden:' } else { 'Wähle den Ordner, in dem PummelParty.exe liegt:' })
+            $U.Text.Text = "Dieser Assistent lädt BepInEx $BepVersion und unsere neuesten Plugins von GitHub in den Spielordner. Beende Pummel Party vorher.`r`n`r`n" + $(if ($gut) { 'Pummel Party wurde hier gefunden:' } else { 'Wähle den Ordner, in dem PummelParty.exe liegt:' })
             $U.Hinweis.Text = if ($gut) { '' } else { 'So findest du ihn: in Steam Rechtsklick auf Pummel Party, dann Verwalten, dann Lokale Dateien durchsuchen.' }
             $U.Weiter.Text = 'Installieren'; $U.Weiter.Enabled = $gut
         }
@@ -147,7 +182,7 @@ function Show-Seite([int]$Nr) {
         }
         3 {
             $U.Titel.Text = 'Fertig'
-            $U.Text.Text = "Starte das Spiel und warte im Hauptmenü kurz, bis die Minigames geladen sind. Dann tritt der Lobby bei.`r`n`r`nWichtig: Alle Mitspieler brauchen dasselbe Paket."
+            $U.Text.Text = "Starte das Spiel und warte im Hauptmenü kurz, bis die Minigames geladen sind. Dann tritt der Lobby bei.`r`n`r`nWichtig: Alle brauchen denselben Stand. Starte `"Installieren`" deshalb vor jedem Spieleabend noch einmal."
             $U.Aktion.Text = 'Pummel Party starten'; $U.Weiter.Text = 'Schließen'
         }
     }

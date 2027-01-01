@@ -15,16 +15,16 @@ function Remove-Minigames([string]$Ordner) {
     $bep = "$wurzel\BepInEx"
     if (-not [IO.Directory]::Exists($bep)) { return 'nichts' }
 
-    # Nur Dateien löschen, die in unserem Paket stehen, dazu die Einstellungen unserer Plugins.
-    $archiv = [IO.Compression.ZipFile]::OpenRead((Get-PluginPaket))
-    try { $unsere = @($archiv.Entries | Where-Object { $_.Name } | ForEach-Object { "$wurzel\" + $_.FullName.Replace('/', '\') }) } finally { $archiv.Dispose() }
+    # Nur Dateien löschen, die laut Minigame-Plugins.txt von uns sind, dazu die Einstellungen unserer Plugins. Die Liste selbst zuletzt.
+    $info = Get-PaketInfo $wurzel
+    $unsere = @(Get-UnsereDateien $wurzel | Where-Object { $_ -ne $info })
+    if ([IO.File]::Exists($info) -and -not $unsere.Count) { throw 'Installiert ist noch ein altes Paket ohne Dateiliste. Starte zuerst einmal "Installieren", dann noch einmal "Deinstallieren".' }
     if ([IO.Directory]::Exists("$bep\config")) { $unsere += [IO.Directory]::GetFiles("$bep\config", 'freizeit.*.cfg') }
+    $unsere += $info
     $gefunden = 0
     foreach ($d in $unsere) {
         if (-not [IO.File]::Exists($d)) { continue }
-        [IO.File]::Delete($d); $gefunden++
-        $eltern = [IO.Path]::GetDirectoryName($d)
-        if ($eltern -like '*\plugins\*' -and -not [IO.Directory]::GetFileSystemEntries($eltern).Count) { [IO.Directory]::Delete($eltern) }
+        Remove-Datei $d; $gefunden++
     }
 
     if (@(Get-Dateien "$bep\plugins").Count + @(Get-Dateien "$bep\patchers").Count -or (Get-BepInExVersion $wurzel) -eq '6') {
